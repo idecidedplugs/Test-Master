@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRESSURE — Techno Mastering</title>
+<style>
+:root{--bg:#0b0c0e;--panel:#141619;--panel2:#1b1e22;--line:#30353b;--muted:#929ba5;--text:#f2f4f5;--lime:#c8ff42;--orange:#ff784f}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#242a2d 0,#0b0c0e 55%);color:var(--text);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:1120px;margin:auto;padding:34px 22px 60px}.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:26px}
+.brand{font-size:23px;font-weight:900;letter-spacing:.18em}.brand span{color:var(--lime)}.tag{color:var(--muted);font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+h1{font-size:clamp(28px,5vw,46px);line-height:1.02;letter-spacing:-.04em;margin:0 0 10px}.intro{color:var(--muted);max-width:660px;margin:0 0 26px}
+.panel{background:linear-gradient(145deg,#191c20,#121416);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:17px;box-shadow:0 12px 40px #0003}
+.sectionhead{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:16px}.sectionhead h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin:0}.step{color:var(--lime);font-size:11px;font-weight:800;letter-spacing:.14em}
+.drop{border:1px dashed #59616a;border-radius:12px;padding:24px;text-align:center;background:#0e1012;transition:.2s}.drop.drag{border-color:var(--lime);background:#171d0d}.drop strong{display:block;font-size:16px;margin-bottom:5px}.drop p{margin:0 0 13px;color:var(--muted);font-size:13px}
+button,.filebtn{background:var(--lime);color:#10130a;border:0;border-radius:8px;padding:11px 16px;font-weight:800;cursor:pointer;font-size:13px}button:hover,.filebtn:hover{filter:brightness(1.08)}button:disabled{opacity:.4;cursor:not-allowed}.secondary{background:#292e33;color:var(--text);border:1px solid #444b52}.filebtn input{display:none}
+.fileinfo{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:13px;color:var(--muted);font-size:12px}.fileinfo b{color:var(--text);font-weight:600}
+.presets{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.preset{border:1px solid var(--line);background:#101214;color:var(--text);border-radius:12px;padding:15px;text-align:left;min-height:145px;cursor:pointer}.preset.active{border-color:var(--lime);box-shadow:inset 0 0 0 1px var(--lime);background:#171d10}.preset .era{font-size:10px;color:var(--lime);letter-spacing:.15em;font-weight:800}.preset h3{margin:9px 0 6px;font-size:17px}.preset p{margin:0;color:var(--muted);font-size:12px}.preset .ref{display:block;margin-top:10px;color:#c3c9ce;font-size:11px}
+.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 26px}.control label{display:flex;justify-content:space-between;gap:10px;font-size:13px;margin-bottom:8px}.control output{color:var(--lime);font-variant-numeric:tabular-nums}.control input[type=range]{width:100%;accent-color:var(--lime)}.hint{color:var(--muted);font-size:11px;margin-top:3px}
+.metergrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.meter{background:#0d0f11;border:1px solid var(--line);border-radius:10px;padding:13px}.meter small{color:var(--muted);text-transform:uppercase;letter-spacing:.12em;font-size:10px}.meter strong{display:block;font-size:22px;margin-top:3px;font-variant-numeric:tabular-nums}.bar{height:6px;background:#292e33;border-radius:5px;margin-top:10px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--lime);transition:width .2s}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.status{color:var(--muted);font-size:12px;margin-top:12px;min-height:18px}.warning{border-left:3px solid var(--orange);padding:10px 13px;background:#241813;color:#d9b8aa;font-size:12px;border-radius:0 8px 8px 0;margin-top:15px}
+footer{color:#68717a;font-size:11px;text-align:center;margin-top:26px}
+@media(max-width:700px){main{padding:20px 13px 42px}.drop{padding:20px 12px}.filebtn{min-height:46px;display:inline-flex;align-items:center;justify-content:center}.metergrid{grid-template-columns:repeat(2,minmax(0,1fr))}.presets{grid-template-columns:1fr}.preset{min-height:0}.controls{grid-template-columns:1fr}.top{align-items:flex-start;gap:12px;flex-direction:column}.panel{padding:17px}}
+</style>
+</head>
+<body>
+<main>
+<header class="top"><div class="brand">PRESSURE<span>.</span></div><div class="tag">Techno mastering workstation / v1.0</div></header>
+<h1>Make it hit.<br><span style="color:var(--lime)">Keep its character.</span></h1>
+<p class="intro">A browser-based mastering chain for stereo techno premaster files. Start with a mix peaking around −6 dBFS, choose a direction, fine-tune and render a WAV. Loudness and dynamics are measured after rendering.</p>
+
+<section class="panel">
+ <div class="sectionhead"><h2>01 / Source audio</h2><span class="step">LOAD PREMASTER</span></div>
+ <div class="drop" id="drop">
+  <strong>Drop your premaster here</strong><p>WAV, AIFF, MP3, FLAC or other browser-decodable audio</p>
+  <label class="filebtn" style="position:relative;overflow:hidden;cursor:pointer">
+   Choose WAV / audio file
+   <input id="file" type="file" accept="audio/*,.wav,.wave,.aif,.aiff,.mp3,.m4a,.aac,.flac,.ogg" aria-label="Choose audio file" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:100px">
+  </label>
+ </div>
+ <div class="fileinfo"><span id="filename">No audio loaded</span><span id="sourceinfo">Stereo recommended · 24-bit WAV ideal</span></div>
+</section>
+
+<section class="panel">
+ <div class="sectionhead"><h2>02 / Choose your direction</h2><span class="step">MASTERING CHARACTER</span></div>
+ <div class="presets">
+  <button class="preset active" data-preset="raw">
+   <span class="era">1990s / RAW & INDUSTRIAL</span><h3>Warehouse pressure</h3>
+   <p>Dense low mids, restrained top, driven saturation and rough-edged punch.</p>
+   <span class="ref">Reference: Detroit / UK underground · Surgeon / Jeff Mills era</span>
+  </button>
+  <button class="preset" data-preset="hard">
+   <span class="era">2000s / HARD & BRIGHT</span><h3>Hard transmission</h3>
+   <p>More forward presence, assertive compression and an energetic, bright top.</p>
+   <span class="ref">Reference: hard techno · Glenn Wilson-era energy</span>
+  </button>
+  <button class="preset" data-preset="modern">
+   <span class="era">MODERN / CLEAN & TIGHT</span><h3>Precision pressure</h3>
+   <p>Tighter sub, controlled dynamics, clean punch and extended but smooth highs.</p>
+   <span class="ref">Reference: contemporary hypnotic techno · Chlar-style traits</span>
+  </button>
+ </div>
+</section>
+
+<section class="panel">
+ <div class="sectionhead"><h2>03 / Shape the master</h2><span class="step">LIVE SETTINGS · RENDER TO APPLY</span></div>
+ <div class="controls">
+  <div class="control"><label for="drive">Saturation / drive <output id="driveVal">32%</output></label><input id="drive" type="range" min="0" max="100" value="32"><div class="hint">Harmonic density and edge</div></div>
+  <div class="control"><label for="comp">Compression <output id="compVal">38%</output></label><input id="comp" type="range" min="0" max="100" value="38"><div class="hint">Glue, density and transient control</div></div>
+  <div class="control"><label for="low">Low-end weight <output id="lowVal">0.0 dB</output></label><input id="low" type="range" min="-6" max="6" step=".1" value="0"><div class="hint">Broad low shelf around 90 Hz</div></div>
+  <div class="control"><label for="presence">Presence / bite <output id="presenceVal">0.0 dB</output></label><input id="presence" type="range" min="-5" max="5" step=".1" value="0"><div class="hint">Broad presence around 3.5 kHz</div></div>
+  <div class="control"><label for="air">High shelf / air <output id="airVal">0.0 dB</output></label><input id="air" type="range" min="-6" max="6" step=".1" value="0"><div class="hint">Top-end tilt around 10 kHz</div></div>
+  <div class="control"><label for="ceiling">Output ceiling <output id="ceilingVal">−1.0 dBFS</output></label><input id="ceiling" type="range" min="-3" max="-.1" step=".1" value="-1"><div class="hint">Final sample-peak ceiling; not a true-peak guarantee</div></div>
+ </div>
+ <div class="warning">Mastering is source-dependent. These presets are starting points, not automatic fixes. If the premaster is already clipped, distorted or heavily limited, this cannot restore lost dynamics.</div>
+</section>
+
+<section class="panel">
+ <div class="sectionhead"><h2>04 / Render & export</h2><span class="step">OUTPUT</span></div>
+ <div class="metergrid">
+  <div class="meter"><small>Input integrated loudness</small><strong id="inlufs">— LUFS</strong><div class="hint">BS.1770-style gated estimate</div></div>
+  <div class="meter"><small>Output integrated loudness</small><strong id="outlufs">— LUFS</strong><div class="hint">Whole-track average</div></div>
+  <div class="meter"><small>Output loudness range</small><strong id="outlra">— LU</strong><div class="hint">3-second window estimate</div></div>
+  <div class="meter"><small>Output true peak</small><strong id="outtp">— dBTP</strong><div class="hint">4× interpolated estimate</div></div>
+  <div class="meter"><small>Output crest factor</small><strong id="outcrest">— dB</strong><div class="hint">Peak minus RMS</div></div>
+  <div class="meter"><small>Peak / loudness ratio</small><strong id="outplr">— dB</strong><div class="hint">True peak minus integrated LUFS</div></div>
+  <div class="meter"><small>Input sample peak</small><strong id="inpeak">— dBFS</strong><div class="bar"><i id="inbar"></i></div></div>
+  <div class="meter"><small>Output sample peak</small><strong id="outpeak">— dBFS</strong><div class="bar"><i id="outbar"></i></div></div>
+  <div class="meter"><small>Suggested LUFS window</small><strong id="targetlufs">−12 to −10</strong><div class="hint" id="targethint">Style-based starting point, not a rule</div></div>
+ </div>
+ <div class="actions">
+  <button id="render" disabled>Render master</button>
+  <button id="download" class="secondary" disabled>Export 24-bit WAV</button>
+  <button id="reset" class="secondary">Reset controls</button>
+ </div>
+ <div class="status" id="status" aria-live="polite">Load a track to begin.</div>
+</section>
+<div class="hint" style="margin:8px 2px 0;line-height:1.6">
+ <b>Metering notes:</b> Integrated LUFS uses K-weighted 400 ms blocks with gating inspired by ITU-R BS.1770. LRA is an indicative 3-second percentile estimate, not a certified EBU Tech 3342 reading. True peak uses 4× linear interpolation and is approximate. Crest factor is sample peak minus unweighted RMS; PLR is interpolated true peak minus integrated LUFS. Suggested preset loudness windows are practical starting points inferred from general mastering guidance, not measurements of individual artist releases. Always compare at matched playback level.
+</div>
+<footer>PRESSURE. processes audio locally in your browser. No upload or server processing.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let sourceBuffer=null, renderedBuffer=null, currentPreset='raw', fileBase='pressure-master';
+const presets={
+ raw:{drive:42,comp:48,low:1.2,presence:-.7,air:-1.2,ceiling:-1},
+ hard:{drive:34,comp:62,low:.4,presence:2.1,air:2.8,ceiling:-.8},
+ modern:{drive:17,comp:35,low:-.5,presence:.5,air:1.2,ceiling:-1}
+};
+// Advisory integrated-loudness ranges; not hard normalization targets.
+const loudnessWindows={raw:'−12 to −10',hard:'−10 to −8',modern:'−11 to −9'};
+function updateTarget(){
+ const el=$('targetlufs');
+ if(el) el.textContent=loudnessWindows[currentPreset]+' LUFS';
+}
+const ids=['drive','comp','low','presence','air','ceiling'];
+function setVals(p){ids.forEach(k=>{$(k).value=p[k];updateLabel(k);});}
+function updateLabel(k){let v=Number($(k).value),s;
+ if(k==='drive'||k==='comp')s=Math.round(v)+'%';
+ else if(k==='ceiling')s='−'+Math.abs(v).toFixed(1)+' dBFS';
+ else s=(v>0?'+':'')+v.toFixed(1)+' dB';
+ $(k+'Val').textContent=s;}
+ids.forEach(k=>$(k).addEventListener('input',()=>{updateLabel(k);renderedBuffer=null;$('download').disabled=true;$('outpeak').textContent='— dBFS';}));
+document.querySelectorAll('.preset').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.preset').forEach(x=>x.classList.remove('active'));b.classList.add('active');currentPreset=b.dataset.preset;setVals(presets[currentPreset]);updateTarget();renderedBuffer=null;$('download').disabled=true;$('status').textContent='Preset loaded. Render to hear the result.';}));
+function peakOf(buf){let peak=0;for(let c=0;c<buf.numberOfChannels;c++){let a=buf.getChannelData(c);for(let i=0;i<a.length;i++)peak=Math.max(peak,Math.abs(a[i]));}return peak;}
+
+function db(v){return v>0?20*Math.log10(v):-Infinity;}
+function fmt(v){return Number.isFinite(v)?v.toFixed(1):'−∞';}
+function biquadCoeffs(type,sr,f0,Q,gainDb=0){
+ const A=Math.pow(10,gainDb/40),w=2*Math.PI*f0/sr,c=Math.cos(w),sn=Math.sin(w),alpha=sn/(2*Q);
+ let b0,b1,b2,a0,a1,a2;
+ if(type==='highpass'){b0=(1+c)/2;b1=-(1+c);b2=(1+c)/2;a0=1+alpha;a1=-2*c;a2=1-alpha;}
+ else {const beta=2*Math.sqrt(A)*alpha;b0=A*((A+1)+(A-1)*c+beta);b1=-2*A*((A-1)+(A+1)*c);b2=A*((A+1)+(A-1)*c-beta);a0=(A+1)-(A-1)*c+beta;a1=2*((A-1)-(A+1)*c);a2=(A+1)-(A-1)*c-beta;}
+ return [b0/a0,b1/a0,b2/a0,a1/a0,a2/a0];
+}
+function filterSignal(x,co,sr){
+ const [b0,b1,b2,a1,a2]=co,out=new Float64Array(x.length);let x1=0,x2=0,y1=0,y2=0;
+ for(let i=0;i<x.length;i++){const y=b0*x[i]+b1*x1+b2*x2-a1*y1-a2*y2;out[i]=y;x2=x1;x1=x[i];y2=y1;y1=y;}
+ return out;
+}
+function measureLoudness(buf){
+ const sr=buf.sampleRate,n=buf.length,ch=buf.numberOfChannels;
+ const shelf=biquadCoeffs('shelf',sr,1681.974,.707,3.9998),high=biquadCoeffs('highpass',sr,38.135,.5003);
+ const weighted=[];
+ for(let c=0;c<ch;c++){let a=filterSignal(filterSignal(buf.getChannelData(c),shelf,sr),high,sr);weighted.push(a);}
+ const block=Math.max(1,Math.round(sr*.4)),hop=Math.max(1,Math.round(sr*.1)),energies=[];
+ for(let start=0;start+block<=n;start+=hop){let e=0;for(let c=0;c<ch;c++){let sum=0,a=weighted[c];for(let i=start;i<start+block;i++)sum+=a[i]*a[i];e+=sum/block;}energies.push(e);}
+ const toL=e=>e>0?-.691+10*Math.log10(e):-Infinity;
+ const abs=energies.filter(e=>toL(e)>-70),ungated=abs.length?abs.reduce((a,b)=>a+b,0)/abs.length:0;
+ const threshold=toL(ungated)-10,gate=abs.filter(e=>toL(e)>threshold);
+ const mean=gate.length?gate.reduce((a,b)=>a+b,0)/gate.length:0,integrated=toL(mean);
+ // 3-second short-term loudness, gated for a practical LRA estimate.
+ const win=Math.max(1,Math.round(sr*3)),step=Math.max(1,Math.round(sr*.1)),short=[];
+ for(let st=0;st+win<=n;st+=step){let e=0;for(let c=0;c<ch;c++){let sum=0,a=weighted[c];for(let i=st;i<st+win;i++)sum+=a[i]*a[i];e+=sum/win;}let l=toL(e);if(l>-70&&l>integrated-20)short.push(l);}
+ short.sort((a,b)=>a-b);const quant=q=>short.length?short[Math.min(short.length-1,Math.floor((short.length-1)*q))]:NaN;
+ const lra=short.length>=2?quant(.95)-quant(.10):NaN;
+ let peak=0,sumSq=0,count=0;
+ for(let c=0;c<ch;c++){const a=buf.getChannelData(c);for(let i=0;i<a.length;i++){const v=a[i];peak=Math.max(peak,Math.abs(v));sumSq+=v*v;count++;}}
+ // 4x linear inter-sample peak estimate; useful indicator, not a certified BS.1770 true-peak meter.
+ let tp=peak;
+ for(let c=0;c<ch;c++){const a=buf.getChannelData(c);for(let i=0;i<a.length-1;i++){for(let k=1;k<4;k++){const v=a[i]+(a[i+1]-a[i])*k/4;tp=Math.max(tp,Math.abs(v));}}}
+ const rms=Math.sqrt(sumSq/Math.max(1,count)),samplePeak=db(peak),truePeak=db(tp),crest=samplePeak-db(rms),plr=truePeak-integrated;
+ return {integrated,lra,truePeak,samplePeak,crest,plr};
+}
+function showMetrics(prefix,m){
+ if(prefix==='in'){ $('inlufs').textContent=fmt(m.integrated)+' LUFS';return; }
+ $('outlufs').textContent=fmt(m.integrated)+' LUFS';$('outlra').textContent=fmt(m.lra)+' LU';
+ $('outtp').textContent=fmt(m.truePeak)+' dBTP';$('outcrest').textContent=fmt(m.crest)+' dB';$('outplr').textContent=fmt(m.plr)+' dB';
+}
+
+function meter(id,bar,v){$(id).textContent=Number.isFinite(db(v))?db(v).toFixed(2)+' dBFS':'−∞ dBFS';$(bar).style.width=Math.min(100,v)*100+'%';}
+function loadFile(f){if(!f)return;
+ if(!f.size){$('status').textContent='That file appears to be empty. Try choosing the WAV again from Files / Downloads.';return;}
+ const AC=window.AudioContext||window.webkitAudioContext;if(!AC){$('status').textContent='This browser does not support Web Audio. Try Safari or Chrome on your phone.';return;}
+ $('filename').textContent=f.name;$('sourceinfo').textContent=(f.size/1048576).toFixed(1)+' MB · reading file…';$('status').textContent='Opening '+f.name+'…';
+ const ctx=new AC();$('status').textContent='Decoding audio…';
+ f.arrayBuffer().then(a=>ctx.decodeAudioData(a)).then(buf=>{sourceBuffer=buf;renderedBuffer=null;fileBase=(f.name.replace(/\.[^.]+$/,'')||'track')+'-master';$('filename').innerHTML='<b>'+escapeHtml(f.name)+'</b>';$('sourceinfo').textContent=`${buf.numberOfChannels} ch · ${buf.sampleRate.toLocaleString()} Hz · ${(buf.duration/60).toFixed(2)} min`;$('render').disabled=false;$('download').disabled=true;meter('inpeak','inbar',peakOf(buf));$('outpeak').textContent='— dBFS';
+  const im=measureLoudness(buf);$('inlufs').textContent=fmt(im.integrated)+' LUFS';
+  $('status').textContent='Ready. Input loudness measured. Choose a preset and render.';ctx.close();}).catch(e=>{$('status').textContent='Could not read/decode this audio file. Try an uncompressed PCM WAV (16- or 24-bit) exported at 44.1 or 48 kHz. Browser error: '+(e.message||'unsupported audio format');$('sourceinfo').textContent='Try Files / Browse and select the WAV directly.';ctx.close();});}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+$('file').addEventListener('change',e=>{if(e.target.files&&e.target.files[0])loadFile(e.target.files[0]);});
+const drop=$('drop');['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('drag');}));['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('drag');}));drop.addEventListener('drop',e=>loadFile(e.dataTransfer.files[0]));
+function makeCurve(amount){const n=65536,curve=new Float32Array(n),drive=1+amount*11;for(let i=0;i<n;i++){let x=i*2/(n-1)-1;curve[i]=Math.tanh(x*drive)/Math.tanh(drive);}return curve;}
+async function renderMaster(){
+ if(!sourceBuffer)return;const btn=$('render');btn.disabled=true;$('download').disabled=true;$('status').textContent='Rendering offline… this can take a little while.';
+ await new Promise(r=>setTimeout(r,30));
+ try{
+  const sr=sourceBuffer.sampleRate,frames=sourceBuffer.length,ch=sourceBuffer.numberOfChannels;
+  const off=new OfflineAudioContext(ch,frames,sr),src=off.createBufferSource();src.buffer=sourceBuffer;
+  const hp=off.createBiquadFilter();hp.type='highpass';hp.frequency.value=25;hp.Q.value=.55;
+  const low=off.createBiquadFilter();low.type='lowshelf';low.frequency.value=90;low.gain.value=Number($('low').value);
+  const presence=off.createBiquadFilter();presence.type='peaking';presence.frequency.value=3500;presence.Q.value=.75;presence.gain.value=Number($('presence').value);
+  const air=off.createBiquadFilter();air.type='highshelf';air.frequency.value=10000;air.gain.value=Number($('air').value);
+  const shaper=off.createWaveShaper();shaper.curve=makeCurve(Number($('drive').value)/100);shaper.oversample='4x';
+  const comp=off.createDynamicsCompressor();let c=Number($('comp').value)/100;
+  comp.threshold.value=-8-c*18;comp.knee.value=8;comp.ratio.value=1.5+c*5.5;comp.attack.value=.003;comp.release.value=.08+c*.18;
+  const makeup=off.createGain();makeup.gain.value=1;
+  src.connect(hp);hp.connect(low);low.connect(presence);presence.connect(air);air.connect(shaper);shaper.connect(comp);comp.connect(makeup);makeup.connect(off.destination);src.start();
+  let result=await off.startRendering();
+  // Peak normalization applies the requested sample-peak ceiling after the tone/dynamics chain.
+  const ceiling=Math.pow(10,Number($('ceiling').value)/20),pk=peakOf(result),gain=pk>0?Math.min(ceiling/pk,ceiling):1;
+  if(gain<1){for(let c=0;c<result.numberOfChannels;c++){let a=result.getChannelData(c);for(let i=0;i<a.length;i++)a[i]*=gain;}}
+  renderedBuffer=result;meter('outpeak','outbar',peakOf(result));const metrics=measureLoudness(result);showMetrics('out',metrics);
+  const win=loudnessWindows[currentPreset].replace('−','').split(' to ').map(Number);
+  let advice=`Measured ${fmt(metrics.integrated)} LUFS integrated. `;
+  if(metrics.integrated<win[0])advice+='Below the preset loudness window; consider whether more level is actually needed. ';
+  else if(metrics.integrated>win[1])advice+='Above the preset window; check whether limiting is reducing punch. ';
+  else advice+='Within the suggested preset window. ';
+  if(metrics.plr<8)advice+='Peak-to-loudness ratio is under 8 dB: listen for flattened transients. ';
+  if(metrics.truePeak>Number($('ceiling').value)+.2)advice+='Interpolated true peak is above the selected ceiling; leave more margin.';
+  $('download').disabled=false;$('status').textContent='Master rendered. '+advice;
+ }catch(e){$('status').textContent='Render failed: '+e.message;}
+ btn.disabled=false;
+}
+$('render').addEventListener('click',renderMaster);
+function wav24(buf){const channels=buf.numberOfChannels,sr=buf.sampleRate,frames=buf.length,bytes=3,block=channels*bytes,dataSize=frames*block,ab=new ArrayBuffer(44+dataSize),v=new DataView(ab);
+ const str=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i));};
+ str(0,'RIFF');v.setUint32(4,36+dataSize,true);str(8,'WAVE');str(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,channels,true);v.setUint32(24,sr,true);v.setUint32(28,sr*block,true);v.setUint16(32,block,true);v.setUint16(34,24,true);str(36,'data');v.setUint32(40,dataSize,true);
+ const arrays=Array.from({length:channels},(_,c)=>buf.getChannelData(c));let o=44;
+ for(let i=0;i<frames;i++)for(let c=0;c<channels;c++){let x=Math.max(-1,Math.min(1,arrays[c][i]));let n=Math.round(x<0?x*8388608:x*8388607);v.setUint8(o,n&255);v.setUint8(o+1,(n>>8)&255);v.setUint8(o+2,(n>>16)&255);o+=3;}
+ return new Blob([ab],{type:'audio/wav'});
+}
+$('download').addEventListener('click',()=>{if(!renderedBuffer)return;const url=URL.createObjectURL(wav24(renderedBuffer)),a=document.createElement('a');a.href=url;a.download=fileBase+'.wav';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);});
+$('reset').addEventListener('click',()=>{setVals(presets[currentPreset]);renderedBuffer=null;$('download').disabled=true;$('outpeak').textContent='— dBFS';$('status').textContent='Controls reset to the selected preset.';});
+setVals(presets.raw);
+</script>
+</body>
+</html>
